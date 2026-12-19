@@ -127,6 +127,12 @@ html, body {
   transition: all 0.15s ease;
 }
 .util-btn:hover { color: var(--text); border-color: var(--dark); }
+.util-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
 .util-btn.active {
   background: var(--dark);
   color: #ffffff;
