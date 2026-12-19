@@ -663,9 +663,6 @@
     updateAll();
   }
 
-  document.getElementById("menuToggleBtn").addEventListener("click", () => {
-    document.getElementById("sidebar").classList.toggle("expanded");
-  });
   document.getElementById("sidebarResetBtn").addEventListener("click", () => {
     resetAll();
     closeModal();
