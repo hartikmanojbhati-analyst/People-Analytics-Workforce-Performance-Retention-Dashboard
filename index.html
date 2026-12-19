@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People Analytics — Workforce Performance Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Slim Left Sidebar -->
+    <aside class="sidebar">
+      <button id="resetAllBtn" class="menu-btn" type="button" title="Reset All Filters">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+
+      <nav class="nav-stack">
+        <button class="nav-btn active" data-page="overview" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-btn" data-page="performance" type="button">
+          <svg viewBox="0 0 24 24"><path d="M4 20V14"/><path d="M10 20V8"/><path d="M16 20V4"/><path d="M22 20H2"/></svg>
+          <span>Performance</span>
+        </button>
+        <button class="nav-btn" data-page="engagement" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 14c2.8.4 5 2.6 5 6"/></svg>
+          <span>Engagement</span>
+        </button>
+        <button class="nav-btn" data-page="retention" type="button">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Retention</span>
+        </button>
+      </nav>
+
+      <div class="util-stack">
+        <button class="util-btn" data-drawer="recognition" data-parent="performance" type="button" title="Recognition — Top Performers &amp; Awards (Performance)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg>
+        </button>
+        <button class="util-btn" data-drawer="training" data-parent="performance" type="button" title="Training — Hours &amp; Development (Performance)">
+          <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        </button>
+        <button class="util-btn" data-drawer="location" data-parent="overview" type="button" title="Location — Employees by Country (Overview)">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+        </button>
+        <button class="util-btn" data-drawer="career" data-parent="retention" type="button" title="Career Growth — Promotions &amp; Salary (Retention)">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </button>
+        <button id="sidebarResetBtn" class="util-btn" type="button" title="Reset All Filters">
+          <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+        <button id="downloadCsvBtn" class="util-btn util-download" type="button" title="Download Cleaned Dataset (CSV)">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+      <section id="page-overview" class="page active">
+        <div class="dashboard-grid">
+          <!-- Left Hero Panel -->
+          <div class="hero-panel">
+            <div>
+              <h1 class="hero-title">People<br />at a glance</h1>
+              <p class="hero-sub">A snapshot of your workforce performance</p>
+            </div>
+            <div class="hero-art">
+              <img src="Icons%20%26%20Images/hero-overview.png" alt="Workforce Team 3D" />
+            </div>
+            <div id="ovRings" class="ring-row"></div>
+            <div id="ovDeptDock" class="dept-dock"></div>
+          </div>
+
+          <!-- Right Analytics Grid -->
+          <div class="right-col">
+            <div class="slicer-grid">
+              <div class="slicer-card"><label>Department</label><select class="f-dept"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Country</label><select class="f-country"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Job Role</label><select class="f-role"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Joining Year</label><select class="f-year"><option value="ALL">All</option></select></div>
+            </div>
+
+            <div id="ovKpis" class="kpi-row"></div>
+
+            <div class="row-3-mid">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 11h5"/><path d="M18.5 8.5v5"/></svg>
+                  <h2 class="card-title">Employee Headcount by Department</h2>
+                </div>
+                <div id="ovDeptBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+                  <h2 class="card-title">Performance Rating Distribution</h2>
+                </div>
+                <div id="ovRatingBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+                  <h2 class="card-title">Attrition Risk</h2>
+                </div>
+                <div id="ovAttritionDonut" class="donut-box"></div>
+              </div>
+            </div>
+
+            <div class="row-3-mid">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <h2 class="card-title">Overtime Tier</h2>
+                </div>
+                <div id="ovOtBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                  <h2 class="card-title">Key Insights</h2>
+                </div>
+                <div id="ovInsights" class="insight-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                  <h2 class="card-title">Burnout Overview</h2>
+                </div>
+                <div id="ovBurnoutGauge" class="semi-gauge"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: PERFORMANCE ==================== -->
+      <section id="page-performance" class="page">
+        <div class="dashboard-grid">
+          <div class="hero-panel">
+            <div>
+              <h1 class="hero-title">Performance<br />at a glance</h1>
+              <p class="hero-sub">A snapshot of employee performance across the organization</p>
+            </div>
+            <div class="hero-art">
+              <img src="Icons%20%26%20Images/hero-performance.png" alt="Performance Team 3D" />
+            </div>
+            <div id="perfRings" class="ring-row"></div>
+          </div>
+
+          <div class="right-col">
+            <div class="slicer-grid">
+              <div class="slicer-card"><label>Department</label><select class="f-dept"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Job Role</label><select class="f-role"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Country</label><select class="f-country"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Performance Tier</label><select id="fPerfTier"><option value="ALL">All</option><option value="High (4-5)">High (4-5)</option><option value="Mid (3)">Mid (3)</option><option value="Low (1-2)">Low (1-2)</option></select></div>
+            </div>
+
+            <div id="perfKpis" class="kpi-row"></div>
+
+            <div class="row-2-eq">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M4 20V14"/><path d="M10 20V8"/><path d="M16 20V4"/><path d="M22 20H2"/></svg>
+                  <h2 class="card-title">Performance Rating Distribution</h2>
+                </div>
+                <div id="perfRatingBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/></svg>
+                  <h2 class="card-title">Average Performance by Department</h2>
+                </div>
+                <div id="perfDeptHbars" class="hbar-list"></div>
+              </div>
+            </div>
+
+            <div class="row-4-perf">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <h2 class="card-title">Projects Handled by Tier</h2>
+                </div>
+                <div id="perfProjBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                  <h2 class="card-title">Training Hours by Education</h2>
+                </div>
+                <div id="perfEduBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  <h2 class="card-title">Customer Satisfaction</h2>
+                </div>
+                <div id="perfCsatGauge" class="semi-gauge"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                  <h2 class="card-title">Key Insights</h2>
+                </div>
+                <div id="perfInsights" class="insight-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: ENGAGEMENT ==================== -->
+      <section id="page-engagement" class="page">
+        <div class="dashboard-grid">
+          <div class="hero-panel">
+            <div>
+              <h1 class="hero-title">Employee<br />Engagement</h1>
+              <p class="hero-sub">A snapshot of how engaged and supported your employees are</p>
+            </div>
+            <div class="hero-art">
+              <img src="Icons%20%26%20Images/hero-engagement.png" alt="Engagement Team 3D" />
+            </div>
+            <div id="engRings" class="ring-row"></div>
+          </div>
+
+          <div class="right-col">
+            <div class="slicer-grid">
+              <div class="slicer-card"><label>Department</label><select class="f-dept"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Country</label><select class="f-country"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Job Role</label><select class="f-role"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Overtime Tier</label><select id="fOtTier"><option value="ALL">All</option><option value="Low (0-10h)">Low (0-10h)</option><option value="Moderate (11-25h)">Moderate (11-25h)</option><option value="High (>25h)">High (&gt;25h)</option></select></div>
+            </div>
+
+            <div id="engKpis" class="kpi-row"></div>
+
+            <div class="row-2-eq">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M4 20V14"/><path d="M10 20V8"/><path d="M16 20V4"/><path d="M22 20H2"/></svg>
+                  <h2 class="card-title">Work-Life Balance by Department</h2>
+                </div>
+                <div id="engWlbBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+                  <h2 class="card-title">Overtime Tier Distribution</h2>
+                </div>
+                <div id="engOtBars"></div>
+              </div>
+            </div>
+
+            <div class="row-3-eq">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <h2 class="card-title">Burnout Risk Overview</h2>
+                </div>
+                <div id="engBurnoutDonut" class="donut-box"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M4 20V14"/><path d="M10 20V8"/><path d="M16 20V4"/></svg>
+                  <h2 class="card-title">Average Overtime by Department</h2>
+                </div>
+                <div id="engOtHbars" class="hbar-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <h2 class="card-title">Leave Utilization (Last Leave Month)</h2>
+                </div>
+                <div id="engLeaveTrend"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                <h2 class="card-title">Engagement Insights</h2>
+              </div>
+              <div id="engInsights" class="insight-strip"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: RETENTION ==================== -->
+      <section id="page-retention" class="page">
+        <div class="dashboard-grid">
+          <div class="hero-panel">
+            <div>
+              <h1 class="hero-title">Retention &amp;<br />Career Growth</h1>
+              <p class="hero-sub">A snapshot of employee retention, tenure and career progression</p>
+            </div>
+            <div class="hero-art">
+              <img src="Icons%20%26%20Images/hero-retention.png" alt="Career Growth 3D" />
+            </div>
+            <div id="retRings" class="ring-row"></div>
+          </div>
+
+          <div class="right-col">
+            <div class="slicer-grid">
+              <div class="slicer-card"><label>Department</label><select class="f-dept"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Country</label><select class="f-country"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Job Role</label><select class="f-role"><option value="ALL">All</option></select></div>
+              <div class="slicer-card"><label>Tenure Band</label><select id="fTenure"><option value="ALL">All</option><option value="0-3 yrs">0-3 yrs</option><option value="4-7 yrs">4-7 yrs</option><option value="8-11 yrs">8-11 yrs</option><option value="12+ yrs">12+ yrs</option></select></div>
+            </div>
+
+            <div id="retKpis" class="kpi-row"></div>
+
+            <div class="row-2-eq">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <h2 class="card-title">Tenure Band Distribution</h2>
+                </div>
+                <div id="retTenureBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/></svg>
+                  <h2 class="card-title">Attrition Risk by Department</h2>
+                </div>
+                <div id="retDeptRiskBars"></div>
+              </div>
+            </div>
+
+            <div class="row-3-eq">
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M4 20V14"/><path d="M10 20V8"/><path d="M16 20V4"/></svg>
+                  <h2 class="card-title">Employees by Years Since Promotion</h2>
+                </div>
+                <div id="retPromoBars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+                  <h2 class="card-title">Career Progression / Promotion Delay</h2>
+                </div>
+                <div id="retPromoDonut" class="donut-box"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="8" width="7" height="13"/></svg>
+                  <h2 class="card-title">Dept Avg Years Since Promotion</h2>
+                </div>
+                <div id="retDeptPromoBars"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+                <h2 class="card-title">Retention Insights</h2>
+              </div>
+              <div id="retInsights" class="insight-strip-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalParentTag" class="modal-tag">Performance</span>
+          <h2 id="modalTitle" class="modal-title">Recognition</h2>
+          <p id="modalSub" class="modal-sub">Top performers, awards and recognition</p>
+        </div>
+        <button id="closeModalBtn" class="modal-close" type="button" title="Close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="chartTooltip" class="chart-tooltip"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
