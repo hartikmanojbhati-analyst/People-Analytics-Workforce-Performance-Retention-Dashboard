@@ -63,7 +63,7 @@
 
   /* Reusable Chart Builders */
   function renderRings(containerId, rings) {
-    const r = 27;
+    const r = 34;
     const c = 2 * Math.PI * r;
     document.getElementById(containerId).innerHTML = rings
       .map(item => {
@@ -72,9 +72,9 @@
         return `
         <div class="ring-item" data-tip="${esc(item.tip)}">
           <div class="ring-wrap">
-            <svg class="ring-svg" viewBox="0 0 68 68">
-              <circle cx="34" cy="34" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="6.5" />
-              <circle cx="34" cy="34" r="${r}" fill="none" stroke="#181b20" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${(c - dash).toFixed(1)}" />
+            <svg class="ring-svg" viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="7.5" />
+              <circle cx="42" cy="42" r="${r}" fill="none" stroke="#181b20" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${(c - dash).toFixed(1)}" />
             </svg>
             <div class="ring-pct">${pct.toFixed(1)}%</div>
           </div>
