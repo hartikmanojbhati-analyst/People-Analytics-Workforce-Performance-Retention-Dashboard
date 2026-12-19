@@ -144,21 +144,21 @@
   }
 
   function renderDonut(containerId, pct, centerTop, centerSub, legendItems, tip) {
-    const r = 50;
+    const r = 62;
     const c = 2 * Math.PI * r;
     const dash = (Math.max(0, Math.min(100, pct)) / 100) * c;
     document.getElementById(containerId).innerHTML = `
-      <div style="position:relative;width:136px;height:136px;flex-shrink:0;" data-tip="${esc(tip)}">
-        <svg width="136" height="136" viewBox="0 0 136 136" style="transform:rotate(-90deg);">
-          <circle cx="68" cy="68" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="17" />
-          <circle cx="68" cy="68" r="${r}" fill="none" stroke="#2b303a" stroke-width="17" stroke-dasharray="${dash.toFixed(1)} ${(c - dash).toFixed(1)}" />
+      <div style="position:relative;width:168px;height:168px;flex-shrink:0;" data-tip="${esc(tip)}">
+        <svg width="168" height="168" viewBox="0 0 168 168" style="transform:rotate(-90deg);">
+          <circle cx="84" cy="84" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="21" />
+          <circle cx="84" cy="84" r="${r}" fill="none" stroke="#2b303a" stroke-width="21" stroke-dasharray="${dash.toFixed(1)} ${(c - dash).toFixed(1)}" />
         </svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-          <strong style="font-size:18px;line-height:1.1;">${centerTop}</strong>
-          <span style="font-size:11px;color:var(--muted);">${centerSub}</span>
+          <strong style="font-size:22px;line-height:1.1;">${centerTop}</strong>
+          <span style="font-size:12px;color:var(--muted);">${centerSub}</span>
         </div>
       </div>
-      <div class="donut-legend">
+      <div class="donut-legend" style="font-size:12.5px;">
         ${legendItems
           .map(l => `<div class="legend-item"><span class="dot" style="background:${l.col}"></span><span>${l.lbl}</span></div>`)
           .join("")}
