@@ -1,67 +1,118 @@
+<div align="center">
+
+<img src="Icons%20%26%20Images/hero-overview.png" alt="People Analytics Hero" width="320" />
+
 # People Analytics — Workforce Performance & Retention Dashboard
 
-An interactive, monochrome-editorial **People Analytics BI Dashboard** built with **HTML, CSS, and JavaScript**, featuring 4 dedicated analytical views, 3D corporate team illustrations, custom KPI icons, cross-filtering slicers, hover tooltips, detail drawers, and one-click CSV export.
+**An executive, monochrome-editorial HR Analytics BI Dashboard built with HTML, CSS & JavaScript**
+
+[![Dataset](https://img.shields.io/badge/Dataset-500%20Employees-181B20?style=for-the-badge)](Dataset/employee_performance_cleaned.csv)
+[![Pages](https://img.shields.io/badge/Dashboard-4%20Interactive%20Views-2B303A?style=for-the-badge)](#-4-page-dashboard-showcase)
+[![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS-4B5563?style=for-the-badge)](#running-locally)
+[![Python](https://img.shields.io/badge/ETL-Python%20Pandas-6B7280?style=for-the-badge)](#-data-cleaning--etl-pipeline)
+
+<br />
+
+### 🌐 View the Live Dashboard
+Once **GitHub Pages** is enabled (**Repo Settings → Pages → Source: `Deploy from a branch` → `main` / `(root)`**), your live interactive dashboard is available at:
+
+**[👉 Open Live Workforce BI Dashboard](https://hartikmanojbhati-analyst.github.io/People-Analytics-Workforce-Performance-Retention-Dashboard/)**
+
+*(Or run locally in 10 seconds — see [Running Locally](#-running-locally) below.)*
+
+</div>
 
 ---
 
-## Business Goal & KPIs
+## 🎯 Business Goal & KPI Scorecard
 
-**Business Goal:** Improve workforce productivity and customer satisfaction while reducing burnout-driven attrition risk and promotion stagnation across high-load teams.
+> **Objective:** Lift average employee performance from **3.26 → ≥ 3.60 / 5** and Sales/Support CSAT from **5.21 → ≥ 7.00 / 10**, while reducing attrition risk from **11.0% → ≤ 7.0%** by eliminating excessive overtime and promotion stagnation.
 
-| KPI | Definition | Baseline (`N = 500`) | Target |
-| :--- | :--- | :---: | :---: |
-| **Avg Performance Rating** | Mean `PerformanceRating` (1–5) | **3.26 / 5** | **≥ 3.60** |
-| **High-Performer Share** | % of staff rated 4 or 5 | **38.8%** (`194`) | **≥ 45.0%** |
-| **Attrition Risk Rate** | % flagged `AttritionRisk = Yes` | **11.0%** (`55`) | **≤ 7.0%** |
-| **Burnout Risk Count** | `Overtime > 25h/mo` & `WLB ≤ 2.0` | **25.6%** (`128`) | **≤ 10.0%** |
-| **Avg Work-Life Balance** | Mean `WorkLifeBalanceScore` (0–10) | **3.83 / 10** | **≥ 5.50** |
-| **Customer Satisfaction (CSAT)** | Mean score (1–10; Sales & Support, `n = 181`) | **5.21 / 10** | **≥ 7.00** |
-| **Promotion Stagnation** | % with `≥ 4` years since last promotion | **53.2%** (`266`) | **≤ 35.0%** |
-
----
-
-## Key Analytical Findings
-
-- **Performance & Attrition Link:** All `55` at-risk employees (`100%`) are in the **Low Performer (1–2★)** tier (`64.7%` risk rate vs. `0.0%` in Mid `3★` and High `4–5★` tiers).
-- **Overtime Cliff:** Staff working `Low (0–10h)` overtime show **0.0% attrition risk**, `Moderate (11–25h)` show **8.1%**, and `High (>25h)` jump to **22.5%** attrition risk.
-- **Department Hotspots:** **IT** leads attrition risk at **17.2%** (`16` staff, lowest avg rating `3.04`), followed by **Finance** (**14.3%**), while **Marketing** leads in performance (`3.44`) and work-life balance (`4.25/10`) with only **4.2%** attrition risk.
-- **Tenure & Career Progression:** `266` employees (`53.2%`) have gone **4+ years** since their last promotion, with an average tenure of **8.09 years** and **4.58 years** since last promotion.
+| Icon | KPI | Current Baseline | Target | Status |
+| :---: | :--- | :---: | :---: | :---: |
+| <img src="Icons%20%26%20Images/kpi-employees.png" width="24" /> | **Total Workforce** | `500` employees | `6` Depts · `6` Countries | ⚪ Active |
+| <img src="Icons%20%26%20Images/kpi-star.png" width="24" /> | **Avg Performance Rating** | `3.26 / 5` | `≥ 3.60 / 5` | 🟡 Below Target |
+| <img src="Icons%20%26%20Images/kpi-trophy.png" width="24" /> | **High-Performer Share (4–5★)** | `38.8%` (`194`) | `≥ 45.0%` | 🟡 Needs Coaching |
+| <img src="Icons%20%26%20Images/kpi-warning.png" width="24" /> | **Attrition Risk Rate** | `11.0%` (`55`) | `≤ 7.0%` | 🔴 Action Needed |
+| <img src="Icons%20%26%20Images/kpi-clock.png" width="24" /> | **Burnout Risk (`OT > 25h` & `WLB ≤ 2`)** | `25.6%` (`128`) | `≤ 10.0%` | 🔴 Critical |
+| <img src="Icons%20%26%20Images/kpi-balance.png" width="24" /> | **Avg Work-Life Balance** | `3.83 / 10` | `≥ 5.50 / 10` | 🟡 Rebalance Load |
+| <img src="Icons%20%26%20Images/kpi-growth.png" width="24" /> | **Promotion Stagnation (`≥ 4 yrs`)** | `53.2%` (`266`) | `≤ 35.0%` | 🔴 Overdue Reviews |
+| <img src="Icons%20%26%20Images/kpi-calendar.png" width="24" /> | **Customer Satisfaction (Sales & Support)** | `5.21 / 10` (`n=181`) | `≥ 7.00 / 10` | 🟡 QA & Training |
 
 ---
 
-## Data Cleaning & Transformation (`Dataset/`)
+## 📊 4-Page Dashboard Showcase
 
-- **`Dataset/employee_performance_pro.csv`** (`500` rows, `24` columns) → cleaned into **`Dataset/employee_performance_cleaned.csv`** (`500` rows, `35` columns):
-  - Clipped `56` out-of-range negative `WorkLifeBalanceScore` values (down to `-2.83`) to `[0.0, 10.0]` while preserving originals in `WorkLifeBalanceScoreRaw`.
-  - Preserved `CustomerSatisfaction` as null for non-customer-facing roles (`319` rows) and flagged customer-facing teams (`Sales`, `Support`, `181` rows) via `IsCustomerFacing`.
-  - Zero-padded 10-digit `PhoneNumber`, added `FullPhone`, and standardized `JoiningDate` & `LastLeaveDate` to ISO `YYYY-MM-DD`.
-  - Engineered `AttritionRiskFlag`, `BurnoutRiskFlag`, `AnnualSalary`, `YearsSinceLastPromotion`, `EducationLabel`, `OvertimeTier`, `PerformanceTier`, and `TenureBand`.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="Icons%20%26%20Images/hero-overview.png" width="220" /><br />
+      <strong>1. Overview — People at a glance</strong><br />
+      <sub>3 risk rings, clickable Department Dock, 5 KPI cards, Headcount &amp; Rating distributions, Attrition donut, Overtime Tier, Burnout gauge &amp; Key Insights.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="Icons%20%26%20Images/hero-performance.png" width="220" /><br />
+      <strong>2. Performance — Performance at a glance</strong><br />
+      <sub>Low/Mid/High tier rings, 5 KPI cards, Rating distribution, Dept performance bars, Projects by Tier, Training by Education &amp; CSAT semi-circle gauge.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="Icons%20%26%20Images/hero-engagement.png" width="220" /><br />
+      <strong>3. Engagement — Employee Engagement</strong><br />
+      <sub>Healthy OT / Team CSAT / Wellbeing rings, WLB by Dept, Overtime Tier distribution, Burnout donut, Avg Overtime by Dept &amp; Leave Utilization trend.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="Icons%20%26%20Images/hero-retention.png" width="220" /><br />
+      <strong>4. Retention — Retention &amp; Career Growth</strong><br />
+      <sub>Attrition / Retention / Promo Stagnant rings, Tenure Bands, Attrition by Dept, Years Since Promotion buckets, Career Progression donut &amp; Insights.</sub>
+    </td>
+  </tr>
+</table>
+
+### Built-In Interactive Controls
+- **Synchronized Slicers:** Filter live across all 4 pages by `Department`, `Country`, `Job Role`, `Joining Year`, `Performance Tier`, `Overtime Tier`, and `Tenure Band`.
+- **Hover Tooltips:** Hover any bar, ring, donut, gauge, KPI card, or trend point for exact metrics.
+- **Bottom Sidebar Deep-Dives:** **Recognition** *(Top 4–5★ Performers)* · **Training** *(Hours & Completion)* · **Location** *(Country Breakdown)* · **Career Growth** *(Overdue High Performers)* · **Reset Filters** · **Download CSV**.
 
 ---
 
-## Dashboard Features
+## 🔍 Root-Cause Analysis (Why It Happens & Solutions)
 
-- **4 Full-Viewport Pages (Smooth Page Transitions):**
-  1. **Overview (*People at a glance*):** Hero 3D illustration, 3 circular risk rings, clickable dark Department Dock (`Sales`, `IT`, `Support`, `Finance`, `HR`, `Marketing`), 5 KPI cards, Headcount & Rating distributions, Attrition Risk donut, Overtime Tier, Key Insights, and Burnout Overview gauge.
-  2. **Performance (*Performance at a glance*):** Performance tier rings, 5 KPI cards, Rating Distribution, Avg Performance by Department, Projects by Tier, Training Hours by Education, Customer Satisfaction gauge, and Key Insights.
-  3. **Engagement (*Employee Engagement*):** Healthy OT / Team CSAT / Wellbeing rings, 5 KPI cards, Work-Life Balance by Department, Overtime Tier Distribution, Burnout Risk donut, Avg Overtime by Department, monthly Leave Utilization trend, and Engagement Insights.
-  4. **Retention (*Retention & Career Growth*):** Attrition / Retention / Promotion Stagnant rings, 5 KPI cards, Tenure Band Distribution, Attrition Risk by Department, Years Since Promotion buckets, Career Progression donut, Dept Avg Years Since Promotion, and Retention Insights.
-- **Bottom Sidebar Deep-Dive Modals & Utilities:**
-  - **Recognition** *(Performance)* — 5-star awardees & top performers leaderboard.
-  - **Training** *(Performance)* — Training hours & completion by department.
-  - **Location** *(Overview)* — Workforce metrics by country.
-  - **Career Growth** *(Retention)* — Promotion stagnation & overdue high performers.
-  - **Reset Filters** — One-click reset across all slicers and department selections.
-  - **Download CSV** — Exports the full or currently filtered dataset as a `.csv` file.
-- **Synchronized Slicers & Hover Tooltips:** Filter live across all 4 pages and hover over any bar, ring, donut, gauge, KPI card, or trend point for detailed metrics.
+| Department | Headcount | Avg Rating | Attrition Risk | Avg Overtime | Avg WLB | Health |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **IT** | `93` | `3.04` *(Lowest)* | **`17.2%`** (`16`) | `20.1h` | `3.86` | 🔴 High Risk |
+| **Finance** | `77` | `3.19` | **`14.3%`** (`11`) | `21.2h` *(Highest)* | `3.52` *(Lowest)* | 🔴 High Risk |
+| **Sales** | `99` | `3.31` | `11.1%` (`11`) | `20.9h` | `3.61` | 🟡 Watch |
+| **HR** | `77` | `3.39` | `10.4%` (`8`) | `19.9h` | `3.91` | 🟡 Moderate |
+| **Support** | `82` | `3.22` | `7.3%` (`6`) | `19.5h` | `3.92` | 🟢 Stable |
+| **Marketing** | `72` | **`3.44`** *(Best)* | **`4.2%`** (`3`) | `18.4h` *(Lowest)* | **`4.25`** *(Best)* | 🟢 Benchmark |
+
+### Key Diagnostic Findings
+1. **100% of Attrition Risk Sits in Low Performers (`1–2★`):** All `55` at-risk staff are rated `1` (`50.0%` risk) or `2` (`69.8%` risk), while `3–5★` performers (`415` staff) show `0.0%` risk (`r = -0.547`).
+2. **The Overtime Cliff (`>25h/mo`):** Attrition jumps from **`0.0%`** (`0–10h` OT) → **`8.1%`** (`11–25h` OT) → **`22.5%`** (`>25h` OT, where WLB collapses to `1.28`).
+3. **Solution Roadmap:** Cap overtime at `≤25h/mo` in IT & Finance, launch 60-day supportive coaching for the `85` Low Performers, benchmark IT pay (`$97.8K` lowest), and run bi-annual promotion reviews for the `266` promotion-stagnant staff.
 
 ---
 
-## Project Structure
+## ⚙️ Data Cleaning & ETL Pipeline
+
+```mermaid
+flowchart LR
+    A["Raw CSV<br/>(500 × 24)"] --> B["Clean WLB Scores<br/>(Clip 56 negatives to 0–10)"]
+    B --> C["Preserve CSAT Nulls<br/>(IsCustomerFacing flag)"]
+    C --> D["Standardize IDs & Dates<br/>(10-digit Phone, ISO Dates)"]
+    D --> E["Feature Engineering<br/>(+11 BI Columns & Flags)"]
+    E --> F["Cleaned CSV & data.js<br/>(500 × 35)"]
+```
+
+---
+
+## 📁 Project Structure
 
 ```text
-├── index.html                                  # 4-page dashboard layout & modals
-├── styles.css                                  # Monochrome editorial styling & 100vh responsive grid
+├── index.html                                  # 4-page dashboard layout & detail modals
+├── styles.css                                  # Monochrome editorial theme & 100vh responsive grid
 ├── app.js                                      # Cross-filtering, SVG charts, tooltips & CSV export
 ├── data.js                                     # Pre-bundled cleaned dataset (500 records)
 ├── Dataset/
@@ -77,11 +128,13 @@ An interactive, monochrome-editorial **People Analytics BI Dashboard** built wit
 
 ---
 
-## Running Locally
+## 🚀 Running Locally
 
-1. Clone or download this repository.
-2. Open `index.html` directly in any modern browser, **or** run a local web server:
-   ```bash
-   python -m http.server 8080
-   ```
-   Then open `http://localhost:8080/index.html`.
+```bash
+# 1. Clone the repository
+git clone https://github.com/hartikmanojbhati-analyst/People-Analytics-Workforce-Performance-Retention-Dashboard.git
+
+# 2. Open index.html directly in your browser, OR start a local server:
+python -m http.server 8080
+```
+Then open **`http://localhost:8080/index.html`**.
