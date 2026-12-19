@@ -9,8 +9,8 @@
 <body>
   <div class="app-shell">
     <!-- Slim Left Sidebar -->
-    <aside class="sidebar">
-      <button id="resetAllBtn" class="menu-btn" type="button" title="Reset All Filters">
+    <aside id="sidebar" class="sidebar">
+      <button id="menuToggleBtn" class="menu-btn" type="button" title="Expand / Collapse Sidebar">
         <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
       </button>
 
@@ -36,24 +36,31 @@
       <div class="util-stack">
         <button class="util-btn" data-drawer="recognition" data-parent="performance" type="button" title="Recognition — Top Performers &amp; Awards (Performance)">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg>
+          <span class="util-lbl">Recognition</span>
         </button>
         <button class="util-btn" data-drawer="training" data-parent="performance" type="button" title="Training — Hours &amp; Development (Performance)">
           <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          <span class="util-lbl">Training</span>
         </button>
         <button class="util-btn" data-drawer="location" data-parent="overview" type="button" title="Location — Employees by Country (Overview)">
           <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          <span class="util-lbl">Location</span>
         </button>
         <button class="util-btn" data-drawer="career" data-parent="retention" type="button" title="Career Growth — Promotions &amp; Salary (Retention)">
           <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="util-lbl">Career Growth</span>
         </button>
         <button id="sidebarResetBtn" class="util-btn" type="button" title="Reset All Filters">
           <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="util-lbl">Reset Filters</span>
         </button>
         <button id="downloadCsvBtn" class="util-btn util-download" type="button" title="Download Cleaned Dataset (CSV)">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="util-lbl">Export CSV</span>
         </button>
         <a class="util-btn" href="https://www.linkedin.com/in/bhati-hartik-manoj" target="_blank" rel="noopener noreferrer" title="LinkedIn — Hartik Manoj Bhati">
           <img src="Icons%20%26%20Images/linkedin.png" alt="LinkedIn" />
+          <span class="util-lbl">LinkedIn</span>
         </a>
       </div>
     </aside>

@@ -46,6 +46,44 @@ html, body {
   top: 0;
   height: 100vh;
   z-index: 30;
+  transition: width 0.2s ease;
+}
+
+.sidebar.expanded {
+  width: 186px;
+  align-items: stretch;
+  padding: 18px 12px;
+}
+
+.sidebar.expanded .nav-btn {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.sidebar.expanded .util-stack {
+  width: 100%;
+  align-items: stretch;
+}
+
+.sidebar.expanded .util-btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 12px;
+  gap: 10px;
+}
+
+.util-lbl {
+  display: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sidebar.expanded .util-lbl {
+  display: inline;
 }
 
 .menu-btn {
