@@ -123,6 +123,8 @@ flowchart LR
     ├── hero-performance.png                    # 3D team illustration (Performance)
     ├── hero-engagement.png                     # 3D team illustration (Engagement)
     ├── hero-retention.png                      # 3D career growth illustration (Retention)
+    ├── home.png                                # 3D team trophy illustration (Home screen)
+    ├── linkedin.png                            # LinkedIn sidebar icon
     └── kpi-*.png                               # 9 monochrome KPI card icons
 ```
 
@@ -138,3 +140,12 @@ git clone https://github.com/hartikmanojbhati-analyst/People-Analytics-Workforce
 python -m http.server 8080
 ```
 Then open **`http://localhost:8080/index.html`**.
+
+---
+
+## 👨‍💻 Author
+
+**Bhati Hartik Manoj**  
+B.Tech Computer Science & Engineering (Cyber Security)  
+Interested in Data Analytics, Business Intelligence, and data-driven problem solving.  
+🔗 [LinkedIn](https://www.linkedin.com/in/bhati-hartik-manoj)
