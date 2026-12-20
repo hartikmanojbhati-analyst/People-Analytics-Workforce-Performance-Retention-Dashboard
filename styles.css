@@ -485,6 +485,32 @@ html, body {
   color: var(--text);
 }
 
+.mini-toggle {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.mini-pill {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-pill.active {
+  background: var(--dark);
+  color: #ffffff;
+}
+
 .row-3-mid {
   display: grid;
   grid-template-columns: 1.15fr 1.15fr 0.9fr;

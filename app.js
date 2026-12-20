@@ -14,7 +14,8 @@
     perfTier: "ALL",
     otTier: "ALL",
     tenure: "ALL",
-    quick: "ALL" // high | burnout | atrisk | ALL
+    quick: "ALL", // high | burnout | atrisk | ALL
+    engOtView: "dept" // dept | role
   };
 
   const avg = (arr, idx) => (arr.length ? arr.reduce((s, r) => s + r[idx], 0) / arr.length : 0);
@@ -91,13 +92,16 @@
     document.getElementById(containerId).innerHTML = cards
       .map(
         c => `
-      <div class="kpi-card" data-tip="${esc(c.tip || `${c.lbl}: ${c.val}`)}">
+      <div class="kpi-card" ${c.drawer ? `data-kpi-drawer="${c.drawer}" style="cursor:pointer;"` : ""} data-tip="${esc(c.tip || `${c.lbl}: ${c.val}`)}">
         <img class="kpi-icon-img" src="Icons%20%26%20Images/${c.img}" alt="${c.lbl}" />
         <div class="kpi-val">${c.val}</div>
         <div class="kpi-lbl">${c.lbl}</div>
       </div>`
       )
       .join("");
+    document.querySelectorAll(`#${containerId} [data-kpi-drawer]`).forEach(el =>
+      el.addEventListener("click", () => openDrawer(el.dataset.kpiDrawer, state.page))
+    );
   }
 
   function renderVbars(containerId, items, shades = ["#2b303a"]) {
@@ -432,7 +436,7 @@
 
     renderKpis("engKpis", [
       { img: "kpi-balance.png", val: n ? `${avgWlb.toFixed(2)} / 10` : "—", lbl: "Avg Work-Life Balance" },
-      { img: "kpi-clock.png", val: highOt, lbl: "High Overtime" },
+      { img: "kpi-clock.png", val: highOt, lbl: "High Overtime", drawer: "overtime", tip: `<strong>High Overtime (&gt;25h/mo): ${highOt} staff</strong><br/>Click to inspect concentration by Department &amp; Job Role` },
       { img: "kpi-warning.png", val: burnCnt, lbl: "Burnout Risk" },
       { img: "kpi-calendar.png", val: n ? avgLeaves.toFixed(1) : "—", lbl: "Avg Leaves Taken" },
       { img: "kpi-stopwatch.png", val: n ? `${avgOt.toFixed(1)} hrs` : "—", lbl: "Avg Overtime" }
@@ -472,14 +476,36 @@
       `Burnout Risk: ${burnCnt} staff (${burnPct.toFixed(1)}%)`
     );
 
-    const otH = depts
-      .map(d => {
-        const sub = rows.filter(r => r[2] === d);
-        const v = avg(sub, 6);
-        return { lbl: d, val: v, text: sub.length ? v.toFixed(1) : "—", tip: `<strong>${d}</strong><br/>Avg Overtime: ${v.toFixed(1)} hrs/mo` };
-      })
-      .sort((a, b) => b.val - a.val);
-    renderHbars("engOtHbars", otH);
+    const otTitle = document.getElementById("engOtTitle");
+    if (state.engOtView === "role") {
+      otTitle.textContent = "High Overtime (>25h) % by Role";
+      const roles = [...new Set(rows.map(r => r[3]))];
+      const roleOt = roles
+        .map(role => {
+          const sub = rows.filter(r => r[3] === role);
+          const hot = sub.filter(r => r[6] > 25).length;
+          const pct = sub.length ? (hot / sub.length) * 100 : 0;
+          return {
+            lbl: role.length > 10 ? role.slice(0, 9) + "…" : role,
+            val: pct,
+            text: `${pct.toFixed(0)}%`,
+            tip: `<strong>${role}</strong> (${sub[0][2]})<br/>High OT (&gt;25h): ${hot} of ${sub.length} (${pct.toFixed(1)}%)`
+          };
+        })
+        .sort((a, b) => b.val - a.val)
+        .slice(0, 6);
+      renderHbars("engOtHbars", roleOt, 60);
+    } else {
+      otTitle.textContent = "Average Overtime by Department";
+      const otH = depts
+        .map(d => {
+          const sub = rows.filter(r => r[2] === d);
+          const v = avg(sub, 6);
+          return { lbl: d, val: v, text: sub.length ? v.toFixed(1) : "—", tip: `<strong>${d}</strong><br/>Avg Overtime: ${v.toFixed(1)} hrs/mo` };
+        })
+        .sort((a, b) => b.val - a.val);
+      renderHbars("engOtHbars", otH);
+    }
 
     // Leave Utilization Monthly Area/Line Chart
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -776,6 +802,35 @@
             </tbody>
           </table>
         </div>`;
+    } else if (kind === "overtime") {
+      tag.textContent = "Engagement";
+      title.textContent = "High Overtime (>25h/mo) Concentration";
+      sub.textContent = "Is >25h overtime concentrated in specific roles (rebalance) or spread evenly (headcount)?";
+      const hotStaff = rows.filter(r => r[6] > 25);
+      const hotRisk = hotStaff.filter(r => r[15] === 1).length;
+      const roles = [...new Set(rows.map(r => r[3]))].sort();
+      const roleRows = roles.map(role => {
+        const s = rows.filter(r => r[3] === role);
+        const hCnt = s.filter(r => r[6] > 25).length;
+        const hPct = s.length ? (hCnt / s.length) * 100 : 0;
+        const dept = s[0][2];
+        const fix = (dept === "IT" || dept === "Finance") ? "Headcount (Evenly Spread)" : (hPct >= 40 ? "Rebalance (Concentrated)" : "Monitor");
+        return { role, dept, total: s.length, hCnt, hPct, fix };
+      }).sort((a, b) => b.hPct - a.hPct);
+      body.innerHTML = `
+        <div class="modal-kpis">
+          <div class="modal-kpi"><strong>${hotStaff.length}</strong><span>High Overtime (&gt;25h)</span></div>
+          <div class="modal-kpi"><strong>${n ? ((hotStaff.length / n) * 100).toFixed(1) : 0}%</strong><span>Share of Workforce</span></div>
+          <div class="modal-kpi"><strong>${hotStaff.length ? ((hotRisk / hotStaff.length) * 100).toFixed(1) : 0}%</strong><span>Attrition Risk in &gt;25h</span></div>
+        </div>
+        <div class="modal-table-wrap">
+          <table class="modal-table">
+            <thead><tr><th>Job Role</th><th>Department</th><th class="num">Staff</th><th class="num">&gt;25h Count</th><th class="num">&gt;25h %</th><th>Recommended Action</th></tr></thead>
+            <tbody>
+              ${roleRows.map(x => `<tr><td><strong>${x.role}</strong></td><td>${x.dept}</td><td class="num">${x.total}</td><td class="num">${x.hCnt}</td><td class="num"><strong>${x.hPct.toFixed(1)}%</strong></td><td>${x.fix}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
     }
 
     modal.classList.add("open");
@@ -783,6 +838,13 @@
 
   document.querySelectorAll(".util-btn[data-drawer]").forEach(b =>
     b.addEventListener("click", () => openDrawer(b.dataset.drawer, b.dataset.parent))
+  );
+  document.querySelectorAll(".mini-pill[data-otview]").forEach(b =>
+    b.addEventListener("click", () => {
+      state.engOtView = b.dataset.otview;
+      document.querySelectorAll(".mini-pill[data-otview]").forEach(x => x.classList.toggle("active", x === b));
+      renderEngagement(filtered());
+    })
   );
   document.getElementById("closeModalBtn").addEventListener("click", closeModal);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
