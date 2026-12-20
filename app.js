@@ -845,4 +845,17 @@
   initSlicers();
   syncSelects();
   updateAll();
+
+  // Home Screen Controls
+  const homeScreen = document.getElementById("homeScreen");
+  document.getElementById("goDashboardBtn").addEventListener("click", () => {
+    homeScreen.classList.add("leaving");
+    setTimeout(() => {
+      homeScreen.style.display = "none";
+      setPage("overview");
+    }, 420);
+  });
+  document.getElementById("homeDownloadBtn").addEventListener("click", () => {
+    document.getElementById("downloadCsvBtn").click();
+  });
 })();

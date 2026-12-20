@@ -836,6 +836,117 @@ html, body {
   z-index: 999;
 }
 
+/* Home Landing Screen */
+.home-screen {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-screen.leaving {
+  opacity: 0;
+  transform: scale(1.03) translateY(-14px);
+  pointer-events: none;
+}
+.home-inner {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.home-hero-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.home-hero-img {
+  width: 100%;
+  max-width: 960px;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+.home-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+  pointer-events: none;
+}
+.home-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: -12px;
+  position: relative;
+  z-index: 2;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.10);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.16);
+}
+.home-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.home-btn-dark {
+  background: #1c1f24;
+  color: #ffffff;
+  border-color: #1c1f24;
+}
+.home-btn-light {
+  background: #ffffff;
+  color: #111827;
+}
+.home-btn-linkedin {
+  background: #0a66c2;
+  color: #ffffff;
+  border-color: #0a66c2;
+}
+.li-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #0a66c2;
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+.home-chev {
+  font-size: 19px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
 /* Global Hover Tooltip */
 .chart-tooltip {
   position: fixed;
