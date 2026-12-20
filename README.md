@@ -123,7 +123,7 @@ flowchart LR
     ├── hero-performance.png                    # 3D team illustration (Performance)
     ├── hero-engagement.png                     # 3D team illustration (Engagement)
     ├── hero-retention.png                      # 3D career growth illustration (Retention)
-    ├── home.png                                # 3D team trophy illustration (Home screen)
+    ├── HOME.png                                # 3D team trophy illustration (Home screen)
     ├── linkedin.png                            # LinkedIn sidebar icon
     └── kpi-*.png                               # 9 monochrome KPI card icons
 ```
