@@ -477,8 +477,10 @@
     );
 
     const otTitle = document.getElementById("engOtTitle");
+    const otBox = document.getElementById("engOtHbars");
     if (state.engOtView === "role") {
       otTitle.textContent = "High Overtime (>25h) % by Role";
+      otBox.classList.add("hbar-wide");
       const roles = [...new Set(rows.map(r => r[3]))];
       const roleOt = roles
         .map(role => {
@@ -486,7 +488,7 @@
           const hot = sub.filter(r => r[6] > 25).length;
           const pct = sub.length ? (hot / sub.length) * 100 : 0;
           return {
-            lbl: role.length > 10 ? role.slice(0, 9) + "…" : role,
+            lbl: role,
             val: pct,
             text: `${pct.toFixed(0)}%`,
             tip: `<strong>${role}</strong> (${sub[0][2]})<br/>High OT (&gt;25h): ${hot} of ${sub.length} (${pct.toFixed(1)}%)`
@@ -497,6 +499,7 @@
       renderHbars("engOtHbars", roleOt, 60);
     } else {
       otTitle.textContent = "Average Overtime by Department";
+      otBox.classList.remove("hbar-wide");
       const otH = depts
         .map(d => {
           const sub = rows.filter(r => r[2] === d);

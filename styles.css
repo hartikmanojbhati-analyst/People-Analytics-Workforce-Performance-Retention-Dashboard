@@ -602,10 +602,15 @@ html, body {
   font-size: 11.5px;
 }
 
+.hbar-wide .hbar-row {
+  grid-template-columns: 110px 1fr 38px;
+}
+
 .hbar-name {
   text-align: right;
   color: var(--text);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .hbar-track {
