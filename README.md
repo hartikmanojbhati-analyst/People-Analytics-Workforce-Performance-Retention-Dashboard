@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Icons%20%26%20Images/hero-overview.png" alt="People Analytics Hero" width="320" />
+<img src="Icons%20%26%20Images/HOME.png" alt="People Analytics Hero" width="320" />
 
 # People Analytics — Workforce Performance & Retention Dashboard
 
