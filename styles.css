@@ -840,13 +840,58 @@ html, body {
 .home-screen {
   position: fixed;
   inset: 0;
-  background: #ffffff;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f4f6 100%);
   z-index: 1200;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow: hidden;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-bg-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.06);
+  opacity: 0.72;
+}
+.bg-card-tl { top: 7%; left: 4%; transform: rotate(-3deg); }
+.bg-card-tr { top: 7%; right: 4%; transform: rotate(3deg); }
+.bg-card-bl { bottom: 16%; left: 4.5%; display: flex; align-items: center; gap: 12px; transform: rotate(2deg); }
+.bg-card-br { bottom: 16%; right: 4.5%; display: flex; align-items: center; gap: 12px; transform: rotate(-2deg); }
+.bg-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.bg-card-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.bg-card-head .bg-card-title { margin-bottom: 0; }
+.bg-card-big { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.1; }
+.bg-card-sub { font-size: 11px; color: var(--muted); }
+.bg-success-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #16a34a;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.28);
+}
+.bg-success-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.12);
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 960px) {
+  .home-bg-art { opacity: 0.35; }
 }
 .home-screen.leaving {
   opacity: 0;
@@ -859,6 +904,8 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 .home-hero-wrap {
   position: relative;
@@ -872,6 +919,7 @@ html, body {
   max-height: 70vh;
   object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
 }
 .home-fade {
   position: absolute;
